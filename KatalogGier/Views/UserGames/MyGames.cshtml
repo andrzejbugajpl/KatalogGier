@@ -1,0 +1,148 @@
+﻿@model List<KatalogGier.Models.UserGame>
+
+@{
+    ViewData["Title"] = "Moje gry";
+}
+
+<h1 class="mb-4">Moje gry</h1>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h3>Statystyki</h3>
+
+        <div class="row text-center mt-3">
+
+            <div class="col-md-3">
+                <h4>@ViewBag.TotalGames</h4>
+                <p>Wszystkie gry</p>
+            </div>
+
+            <div class="col-md-3">
+                <h4>@ViewBag.PlayingGames</h4>
+                <p>Gram</p>
+            </div>
+
+            <div class="col-md-3">
+                <h4>@ViewBag.CompletedGames</h4>
+                <p>Ukończone</p>
+            </div>
+
+            <div class="col-md-3">
+                <h4>@ViewBag.PlannedGames</h4>
+                <p>Planuję</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="game-grid">
+
+    @foreach (var item in Model)
+    {
+        <div class="game-card">
+
+            <img src="/images/games/@item.Game!.Title/cover.jpg"
+                 alt="@item.Game.Title"
+                 class="game-cover" />
+
+            <h5>@item.Game.Title</h5>
+
+            <form asp-action="UpdateStatus"
+                  method="post"
+                  class="mb-2">
+
+                <input type="hidden"
+                       name="id"
+                       value="@item.Id" />
+
+                <select name="status"
+                        class="form-select mb-2">
+
+                    <option selected="@(item.Status == "Planuję")">
+                        Planuję
+                    </option>
+
+                    <option selected="@(item.Status == "Gram")">
+                        Gram
+                    </option>
+
+                    <option selected="@(item.Status == "Ukończona")">
+                        Ukończona
+                    </option>
+
+                    
+                </select>
+
+                <button type="submit"
+                        class="btn btn-warning btn-sm">
+                    Zmień status
+                </button>
+
+            </form>
+
+            <form asp-action="UpdateRating"
+                  method="post"
+                  class="mb-2">
+
+                <input type="hidden"
+                       name="id"
+                       value="@item.Id" />
+
+                <label class="form-label">
+                    Moja ocena
+                </label>
+
+                <select name="userRating"
+                        class="form-select mb-2">
+
+                    <option value="">Brak oceny</option>
+
+                    @for (int i = 1; i <= 10; i++)
+                    {
+                        if (item.UserRating == i)
+                        {
+                            <option value="@i" selected>@i</option>
+                        }
+                        else
+                        {
+                            <option value="@i">@i</option>
+                        }
+                    }
+
+                </select>
+
+                <button type="submit"
+                        class="btn btn-secondary btn-sm">
+                    Zapisz ocenę
+                </button>
+
+            </form>
+
+            <a asp-controller="Games"
+               asp-action="Details"
+               asp-route-id="@item.Game.Id"
+               class="btn btn-primary btn-sm mb-2">
+                Szczegóły
+            </a>
+
+            <form asp-action="Delete"
+                  method="post">
+
+                <input type="hidden"
+                       name="id"
+                       value="@item.Id" />
+
+                <button type="submit"
+                        class="btn btn-danger btn-sm">
+                    Usuń z kolekcji
+                </button>
+
+            </form>
+
+        </div>
+    }
+
+</div>

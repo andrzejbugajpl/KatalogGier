@@ -1,0 +1,78 @@
+﻿@model KatalogGier.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profil";
+}
+
+<h1 class="mb-4">Profil użytkownika</h1>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h4>Dane konta</h4>
+
+        <hr />
+
+        <p>
+            <strong>Email:</strong>
+            @Model.Email
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h4>Statystyki</h4>
+
+        <hr />
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <h3>@Model.TotalGames</h3>
+                <p>Wszystkie gry</p>
+            </div>
+
+            <div class="col-md-3">
+                <h3>@Model.PlayingGames</h3>
+                <p>Gram</p>
+            </div>
+
+            <div class="col-md-3">
+                <h3>@Model.CompletedGames</h3>
+                <p>Ukończone</p>
+            </div>
+
+            <div class="col-md-3">
+                <h3>@Model.PlannedGames</h3>
+                <p>Planuję</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h4>Bezpieczeństwo</h4>
+
+        <hr />
+
+        <a asp-area="Identity"
+           asp-page="/Account/Manage/ChangePassword"
+           class="btn btn-warning">
+            Zmień hasło
+        </a>
+
+    </div>
+
+</div>

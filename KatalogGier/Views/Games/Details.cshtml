@@ -1,0 +1,157 @@
+﻿@model KatalogGier.Models.Game
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="details-container">
+
+    <div class="details-header">
+
+        <div class="details-cover">
+            <img src="~/images/games/@Model.Title/cover.jpg"
+                 alt="@Model.Title" />
+        </div>
+
+        <div class="details-info">
+
+            <h1>@Model.Title</h1>
+
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-info mt-3">
+                    @TempData["Message"]
+                </div>
+            }
+
+            @if (User.Identity!.IsAuthenticated)
+            {
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <form asp-controller="UserGames"
+                          asp-action="Add"
+                          method="post">
+
+                        <input type="hidden"
+                               name="gameId"
+                               value="@Model.Id" />
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Status gry
+                            </label>
+
+                            <select name="status"
+                                    class="form-select">
+
+                                <option value="Planuję">Planuję</option>
+                                <option value="Gram">Gram</option>
+                                <option value="Ukończona">Ukończona</option>
+                                
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success mb-3">
+                            Dodaj do kolekcji
+                        </button>
+
+                    </form>
+                }
+            }
+
+            <p><strong>Ocena:</strong> @Model.Rating / 10</p>
+            <p><strong>Gatunek:</strong> @Model.Genre</p>
+            <p><strong>Producent:</strong> @Model.Producer</p>
+            <p><strong>Wydawca:</strong> @Model.Publisher</p>
+            <p><strong>PEGI:</strong> @Model.Pegi</p>
+            <p><strong>Rok wydania:</strong> @Model.Year</p>
+            <p><strong>Premiera:</strong> @Model.PremiereDate.ToShortDateString()</p>
+
+        </div>
+
+    </div>
+
+    <div class="details-description">
+
+        <h2>Opis gry</h2>
+
+        <p>@Model.Description</p>
+
+    </div>
+
+    <div class="details-gallery">
+
+        <h2>Galeria</h2>
+
+        <div class="gallery-grid">
+
+            <img src="~/images/games/@Model.Title/01.jpg" alt="">
+            <img src="~/images/games/@Model.Title/02.jpg" alt="">
+            <img src="~/images/games/@Model.Title/03.jpg" alt="">
+            <img src="~/images/games/@Model.Title/04.jpg" alt="">
+            <img src="~/images/games/@Model.Title/05.jpg" alt="">
+            <img src="~/images/games/@Model.Title/06.jpg" alt="">
+
+        </div>
+
+    </div>
+
+    <hr />
+
+    <h2>Komentarze</h2>
+
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <form asp-controller="Comments"
+              asp-action="Add"
+              method="post"
+              class="mb-4">
+
+            <input type="hidden"
+                   name="gameId"
+                   value="@Model.Id" />
+
+            <textarea name="content"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Napisz komentarz..."></textarea>
+
+            <button type="submit"
+                    class="btn btn-primary mt-2">
+                Dodaj komentarz
+            </button>
+
+        </form>
+    }
+    else
+    {
+        <p>
+            Zaloguj się, aby dodawać komentarze.
+        </p>
+    }
+
+    @foreach (var comment in (List<KatalogGier.Models.Comment>)ViewBag.Comments)
+    {
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <strong>@comment.UserName</strong>
+
+                <p class="mt-2">
+                    @comment.Content
+                </p>
+
+                <small class="text-muted">
+                    @comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                </small>
+
+            </div>
+
+        </div>
+    }
+
+</div>

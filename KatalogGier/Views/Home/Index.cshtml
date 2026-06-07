@@ -1,0 +1,113 @@
+﻿@using KatalogGier.Models
+
+@{
+    ViewData["Title"] = "Strona główna";
+
+    var newestGames = ViewBag.NewestGames as List<Game>;
+    var topRatedGames = ViewBag.TopRatedGames as List<Game>;
+}
+
+<div class="row align-items-center mb-4">
+
+    <div class="col-md-8">
+
+        <h1>Witaj w świecie gier PC</h1>
+
+        <p class="lead">
+            Odkrywaj nowe tytuły, twórz własną kolekcję,
+            oceniaj gry i dziel się opiniami z innymi graczami.
+        </p>
+
+    </div>
+
+    <div class="col-md-4 text-end">
+
+        @if (!User.Identity!.IsAuthenticated)
+        {
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="btn btn-success me-2">
+                Rejestracja
+            </a>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Login"
+               class="btn btn-primary">
+                Zaloguj
+            </a>
+        }
+        else
+        {
+            <h4>
+                Witaj
+                <strong class="text-primary">
+                    @User.Identity.Name
+                </strong>
+            </h4>
+        }
+
+    </div>
+
+</div>
+
+<div class="hero-banner">
+    <img src="~/images/baner.png" alt="Baner Katalog Gier" />
+</div>
+
+<section class="games-section">
+
+    <h2>Najnowsze gry</h2>
+
+    <div class="games-grid">
+
+        @foreach (var game in newestGames!)
+        {
+            <a asp-controller="Games"
+               asp-action="Details"
+               asp-route-id="@game.Id"
+               class="text-decoration-none text-dark">
+
+                <div class="game-card">
+
+                    <img src="/images/games/@game.Title/cover.jpg"
+                         alt="@game.Title">
+
+                    <h5>@game.Title</h5>
+
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+</section>
+
+<section class="games-section">
+
+    <h2>Najwyżej oceniane gry</h2>
+
+    <div class="games-grid">
+
+        @foreach (var game in topRatedGames!)
+        {
+            <a asp-controller="Games"
+               asp-action="Details"
+               asp-route-id="@game.Id"
+               class="text-decoration-none text-dark">
+
+                <div class="game-card">
+
+                    <img src="/images/games/@game.Title/cover.jpg"
+                         alt="@game.Title">
+
+                    <h5>@game.Title</h5>
+
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+</section>

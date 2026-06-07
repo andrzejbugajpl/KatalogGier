@@ -1,0 +1,144 @@
+﻿@model KatalogGier.Models.AdminViewModel
+
+@{
+    ViewData["Title"] = "Panel administratora";
+}
+
+<h1 class="mb-4">Panel administratora</h1>
+
+<div class="row">
+
+    <div class="col-lg-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-primary text-white">
+                Dodaj nową grę
+            </div>
+
+            <div class="card-body">
+
+                <form asp-action="Create" method="post">
+
+                    <div class="mb-3">
+                        <label>Tytuł</label>
+                        <input asp-for="NewGame.Title" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Opis</label>
+                        <textarea asp-for="NewGame.Description"
+                                  class="form-control"
+                                  rows="4"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Rok</label>
+                        <input asp-for="NewGame.Year" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Ocena</label>
+                        <input asp-for="NewGame.Rating" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Producent</label>
+                        <input asp-for="NewGame.Producer" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Wydawca</label>
+                        <input asp-for="NewGame.Publisher" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>PEGI</label>
+                        <input asp-for="NewGame.Pegi" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Gatunek</label>
+                        <input asp-for="NewGame.Genre" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Data premiery</label>
+                        <input asp-for="NewGame.PremiereDate"
+                               type="date"
+                               class="form-control" />
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Dodaj grę
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-7">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                Wszystkie gry
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Tytuł</th>
+                            <th>Rok</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var game in Model.Games)
+                        {
+                            <tr>
+
+                                <td>@game.Title</td>
+
+                                <td>@game.Year</td>
+
+                                <td>
+
+                                    <form asp-action="Delete"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@game.Id" />
+
+                                        <button class="btn btn-danger btn-sm">
+                                            Usuń
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
